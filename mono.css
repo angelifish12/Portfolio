@@ -1,0 +1,452 @@
+/* mono.css — load AFTER your existing <style>. Replaces y2k.css. */
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+:root {
+    --fg: #000;
+    --bg: #fff;
+    --cream: #fff;
+    --warm-white: #fff;
+    --ink: #000;
+    --brown: #000;
+    --rose: #000;
+    --rose-light: #cfcfcf;
+    --gold: #8a8a8a;
+    --gold-light: #f0f0f0;
+    --sage: #777;
+    --sage-light: #d6d6d6;
+    --muted: #6b6b6b;
+    --border: rgba(0, 0, 0, .2);
+    --font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --px: 'VT323', ui-monospace, monospace;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* invert: every surface flips together (images are untouched) */
+body.is-invert {
+    --fg: #fff;
+    --bg: #000;
+    --cream: #000;
+    --warm-white: #000;
+    --ink: #fff;
+    --brown: #fff;
+    --rose: #fff;
+    --rose-light: #444;
+    --gold: #8a8a8a;
+    --gold-light: #161616;
+    --sage: #999;
+    --sage-light: #333;
+    --muted: #9a9a9a;
+    --border: rgba(255, 255, 255, .22);
+}
+
+/* dark sections read the opposite way round */
+#wins,
+#work-teaser,
+#contact,
+.back-bar,
+footer {
+    --fg: #fff;
+    --bg: #000;
+    --rose: #fff;
+    --gold: #bdbdbd;
+    --border: rgba(255, 255, 255, .22);
+}
+
+body.is-invert #wins,
+body.is-invert #work-teaser,
+body.is-invert #contact,
+body.is-invert .back-bar,
+body.is-invert footer {
+    --fg: #000;
+    --bg: #fff;
+    --rose: #000;
+    --gold: #555;
+    --border: rgba(0, 0, 0, .22);
+}
+
+html,
+body {
+    background: var(--cream);
+    color: var(--ink);
+}
+
+body {
+    font-weight: 400;
+    transition: background .5s var(--ease), color .5s var(--ease);
+}
+
+body::before {
+    opacity: .9;
+    mix-blend-mode: difference;
+}
+
+/* grain reads on black and white */
+body.is-booting {
+    overflow: hidden;
+}
+
+/* type: lowercase italic grotesk, outlined accent words */
+.hero-h1,
+h2.section-title,
+.contact-h2,
+.row-label-text,
+.page-hero h1,
+.nav-logo,
+.hero-h1-sub,
+.back-link {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -.035em;
+    text-transform: lowercase;
+}
+
+.hero-h1 em,
+h2.section-title em,
+.contact-h2 em,
+.page-hero h1 em,
+.row-label-text em,
+.card-title em,
+.wt-title em {
+    color: transparent !important;
+    -webkit-text-stroke: 1px var(--fg);
+}
+
+.hero-h1-sub {
+    color: var(--muted);
+}
+
+.card-title,
+.wt-title,
+.exp-company,
+.edu-school,
+.lship-role,
+.context-title,
+.media-card-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -.02em;
+}
+
+.hero-deco-text,
+.edu-card::before {
+    font-family: var(--font-display);
+    color: rgba(128, 128, 128, .1);
+}
+
+/* flat, hairline structure instead of cards */
+.exp-card,
+.media-card,
+.cos-card,
+.context-card,
+.edu-card,
+.leadership-card,
+.win-card,
+.work-teaser-card,
+.project-card,
+.hero-accent-card {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.hero-accent-card,
+.leadership-card,
+.exp-client-tag,
+.article-link,
+.exp-card,
+.media-card,
+.edu-card {
+    background: var(--cream);
+}
+
+.exp-card:hover,
+.media-card:hover {
+    background: var(--gold-light);
+}
+
+.leadership-card {
+    border: 1px solid var(--border);
+}
+
+.leadership-card:hover {
+    border-color: var(--fg);
+    transform: none;
+}
+
+.hero-right {
+    background: transparent;
+    border-left: 1px solid var(--border);
+}
+
+nav.scrolled,
+#nav.scrolled {
+    background: color-mix(in srgb, var(--cream) 88%, transparent);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-links a {
+    color: var(--ink);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--muted);
+}
+
+.nav-cta,
+.btn-primary,
+.btn-ghost,
+.btn-work {
+    border-radius: 0;
+    border: 1px solid var(--fg);
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--px);
+    font-size: 1.05rem;
+    letter-spacing: .06em;
+    text-transform: lowercase;
+}
+
+.btn-primary {
+    background: var(--fg);
+    color: var(--bg);
+}
+
+.nav-cta:hover,
+.btn-ghost:hover,
+.btn-work:hover {
+    background: var(--fg);
+    color: var(--bg);
+    transform: none;
+}
+
+.btn-primary:hover {
+    background: transparent;
+    color: var(--fg);
+    transform: none;
+}
+
+.exp-current-badge,
+.hero-badge.active,
+.cos-play-badge,
+.watch-badge,
+.sda-badge {
+    background: var(--fg);
+    color: var(--bg);
+    border-radius: 0;
+}
+
+.exp-current-badge::before {
+    color: var(--bg);
+}
+
+.lang-pill {
+    background: transparent;
+    border: 1px solid var(--fg);
+    color: var(--fg);
+    border-radius: 0;
+}
+
+.cos-overlay {
+    background: linear-gradient(to top, rgba(0, 0, 0, .75) 0%, transparent 60%);
+}
+
+.contact-h2 em {
+    -webkit-text-stroke-color: #fff;
+}
+
+/* black-and-white photography feel, colour returns on hover */
+.cos-img,
+.photo-thumb,
+.xhs-thumb,
+.exp-art-strip img,
+.card-photo-bg,
+.card-poster-img {
+    filter: grayscale(1) contrast(1.08);
+    transition: filter .5s var(--ease), transform .5s var(--ease);
+}
+
+.cos-card:hover .cos-img,
+.photo-thumb:hover,
+.xhs-thumb:hover,
+.exp-art-strip img:hover,
+.project-card:hover .card-photo-bg,
+.card-poster:hover .card-poster-img {
+    filter: none;
+}
+
+/* reveal: blur-in */
+.reveal {
+    filter: blur(6px);
+    transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease);
+}
+
+.reveal.visible {
+    filter: none;
+}
+
+/* sections host the drifting cut-outs */
+section {
+    position: relative;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+}
+
+/* ---------- loader ---------- */
+.m-boot {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    background: #fff;
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    transition: opacity .6s var(--ease), visibility .6s;
+}
+
+.m-boot.is-done {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.m-boot__bar {
+    width: min(240px, 50vw);
+    height: 2px;
+    background: rgba(0, 0, 0, .15);
+    position: relative;
+    overflow: hidden;
+}
+
+.m-boot__bar i {
+    position: absolute;
+    inset: 0 100% 0 0;
+    background: #000;
+}
+
+.m-boot__pct {
+    font-family: var(--px);
+    font-size: 1.6rem;
+    letter-spacing: .14em;
+}
+
+/* ---------- controls (blend with whatever is behind) ---------- */
+.m-ctl {
+    position: fixed;
+    right: 1.4rem;
+    bottom: 1.1rem;
+    z-index: 9000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    mix-blend-mode: difference;
+}
+
+.m-ctl button {
+    background: none;
+    border: 0;
+    padding: .15rem 0;
+    cursor: pointer;
+    color: #fff;
+    font-family: var(--px);
+    font-size: 1.15rem;
+    letter-spacing: .05em;
+    position: relative;
+}
+
+.m-ctl button::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: .15rem;
+    height: 1px;
+    background: currentColor;
+    transition: right .35s var(--ease);
+}
+
+.m-ctl button:hover::after,
+.m-ctl button[aria-pressed="true"]::after {
+    right: 0;
+}
+
+/* ---------- cut-outs with tracker brackets ---------- */
+.m-mark {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    padding: 14px;
+    width: calc(var(--s) + 28px);
+    height: calc(var(--s) + 28px);
+    transform: translateY(var(--ty, 0px));
+    will-change: transform;
+    --b: linear-gradient(#fff, #fff);
+    background:
+        var(--b) 0 0 / 10px 1px, var(--b) 0 0 / 1px 10px,
+        var(--b) 100% 0 / 10px 1px, var(--b) 100% 0 / 1px 10px,
+        var(--b) 0 100% / 10px 1px, var(--b) 0 100% / 1px 10px,
+        var(--b) 100% 100% / 10px 1px, var(--b) 100% 100% / 1px 10px;
+    background-repeat: no-repeat;
+    opacity: .9;
+}
+
+.m-mark svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    animation: m-spin var(--r) linear infinite;
+}
+
+.m-mark.ccw svg {
+    animation-direction: reverse;
+}
+
+.m-id {
+    position: absolute;
+    left: 0;
+    top: -15px;
+    font-family: var(--px);
+    font-size: 1rem;
+    letter-spacing: .08em;
+    color: #fff;
+    white-space: nowrap;
+}
+
+@keyframes m-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+@media (max-width: 960px) {
+    .m-mark.far {
+        display: none;
+    }
+
+    .m-ctl {
+        right: .8rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .m-mark svg {
+        animation: none;
+    }
+
+    .reveal {
+        filter: none;
+    }
+}
