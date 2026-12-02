@@ -113,6 +113,15 @@ h2.section-title em,
     -webkit-text-stroke: 1px var(--fg);
 }
 
+.wt-photo-bg {
+    filter: grayscale(1) contrast(1.08);
+    transition: filter .5s var(--ease), opacity .4s;
+}
+
+.work-teaser-card:hover .wt-photo-bg {
+    filter: none;
+}
+
 .hero-h1-sub {
     color: var(--muted);
 }

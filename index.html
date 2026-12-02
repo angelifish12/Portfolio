@@ -540,8 +540,6 @@
       margin-bottom: 2.5rem;
     }
 
-
-
     .work-teaser-card {
       background: var(--ink);
       padding: 2.5rem 2rem;
@@ -577,6 +575,26 @@
       opacity: 0.32;
       transition: opacity 0.4s;
       z-index: 0;
+    }
+
+    .wt-photo-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.32;
+      transition: opacity 0.4s;
+      z-index: 0;
+    }
+
+    .work-teaser-card:hover .wt-photo-bg {
+      opacity: 0.55;
+    }
+
+    .work-teaser-card.has-photo>*:not(.wt-photo-bg):not(.wt-arrow) {
+      position: relative;
+      z-index: 1;
     }
 
     .work-teaser-card.has-video:hover .wt-video-bg {
@@ -970,7 +988,7 @@
       line-height: 1.8;
     }
 
-    /* SKILLS — tags removed, only languages + education remain */
+    /* SKILLS — languages + education */
     #skills {
       background: var(--cream);
     }
@@ -1274,7 +1292,7 @@
       white-space: nowrap;
     }
 
-    /* COSPLAY — 4 columns */
+    /* COSPLAY — 3 columns */
     #cosplay {
       background: var(--cream);
       overflow: hidden;
@@ -1287,6 +1305,9 @@
     .cosplay-layout {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+      border: 1.5px solid var(--border);
     }
 
     .cos-card {
@@ -1798,7 +1819,8 @@
       </div>
       <div class="work-teaser-grid">
         <a href="https://angelifish12.github.io/CClab/project-b/" target="_blank" rel="noopener"
-          class="work-teaser-card reveal">
+          class="work-teaser-card has-photo reveal">
+          <img class="wt-photo-bg" src="assets/dear.png" alt="">
           <span class="wt-arrow">↗</span>
           <div class="wt-tag">Interactive · ml5.js</div>
           <div class="wt-title">Dear Dream <em>Me</em></div>
@@ -1806,7 +1828,8 @@
             and digital editing culture through hands-on interaction.</div>
         </a>
         <a href="https://angelifish12.github.io/CommLab/tooth-fairy/" target="_blank" rel="noopener"
-          class="work-teaser-card reveal reveal-delay-1">
+          class="work-teaser-card has-photo reveal reveal-delay-1">
+          <img class="wt-photo-bg" src="assets/tooth.png" alt="">
           <span class="wt-arrow">↗</span>
           <div class="wt-tag">Web Story · JavaScript</div>
           <div class="wt-title">When the Tooth <em>Dropped</em></div>
@@ -1826,7 +1849,8 @@
           </div>
         </div>
         <a href="https://wp.nyu.edu/steinhardtschoolofcultureeducationandhumandevelopment-mims_workshop12/"
-          target="_blank" rel="noopener" class="work-teaser-card reveal reveal-delay-3">
+          target="_blank" rel="noopener" class="work-teaser-card has-photo reveal reveal-delay-3">
+          <img class="wt-photo-bg" src="assets/apple.jpg" alt="">
           <span class="wt-arrow">↗</span>
           <div class="wt-tag">Ethnography · Field Research</div>
           <div class="wt-title">Union Square <em>Greenmarket</em></div>
@@ -1861,9 +1885,18 @@
           <div class="exp-role">Marketing Communications Assistant</div>
           <div class="exp-location">◎ New York, NY</div>
           <ul class="exp-bullets">
-            <li>Create social media content covering campus events, producing short-form video and supporting
-              Instagram and Facebook communications for student and community audiences.</li>
+            <li>Produced 10 Instagram posts and reels for MPAP's official account, from concept and design to video
+              editing.</li>
+            <li>Conduct street and Zoom interviews with alumni and current students, turning them into short-form video
+              and post content.</li>
           </ul>
+          <div class="article-links" style="margin-top:1.25rem">
+            <a class="article-link" href="https://www.instagram.com/reel/Dew_u4vz8qh/" target="_blank" rel="noopener">
+              <span class="article-link-pub">Reel</span>
+              <span class="article-link-title">Street interview · NYU MPAP</span>
+              <span class="article-link-arrow">↗</span>
+            </a>
+          </div>
         </div>
 
         <!-- CHAPTER 0 -->
@@ -1901,11 +1934,10 @@
           <div class="exp-role">Marketing Intern · dentsuX</div>
           <div class="exp-location">◎ Taipei, Taiwan</div>
           <ul class="exp-bullets">
-            <li>Tracked competitor campaigns and category trends for clients, analyzing product launches, brand
-              activations, social content, and consumer engagement tactics.
-            </li>
-            <li>Researched influencer partners while preparing monthly client reports that synthesized social listening
-              data and market observations.</li>
+            <li>Ran monthly competitive analyses for GU, tracking competitor campaigns, promotions and consumer
+              conversations using Excel, Nielsen W+AD and social listening tools.</li>
+            <li>Wrote 50+ creator, KOL and KOC recommendations with reasoning across client brands, which brands
+              adopted in their campaigns.</li>
           </ul>
           <div class="exp-clients">
             <span class="exp-client-tag">L'OCCITANE</span>
@@ -1921,14 +1953,10 @@
           <div class="exp-role">Consumer Marketing Intern</div>
           <div class="exp-location">◎ Taipei, Taiwan</div>
           <ul class="exp-bullets">
-            <li>Created social content and short-form videos for GQ Style Fest across editorial and commercial
-              campaigns, driving 1M+ cumulative views.</li>
-            <li>Analyzed performance using Google Analytics and Meta Business Suite, applying weekly optimizations for
-              Gen Z audiences across Instagram, Threads, and Facebook.
+            <li>Researched and personally reached out to 10+ creators (KOC/KOL), prioritizing fit over volume, and
+              presented collaboration opportunities for GQ and Vogue across fashion, lifestyle, and cultural events.
             </li>
-            <li>Researched creators, micro-communities, and brand partnerships for GQ and Vogue, presenting
-              collaboration opportunities across fashion, lifestyle, and cultural events.
-            </li>
+            <li>Wrote Chinese-language articles promoting GQ Style Fest 2025, published on GQ and Vogue Taiwan.</li>
           </ul>
           <div class="exp-articles">
             <div class="exp-articles-label">Published · GQ &amp; Vogue Taiwan</div>
@@ -1989,8 +2017,8 @@
           </div>
         </div>
 
-      </div>
-    </div>
+      </div><!-- closes .exp-grid -->
+    </div><!-- closes .container -->
   </section>
 
   <!-- WINS -->
@@ -2035,7 +2063,7 @@
     </div>
   </section>
 
-  <!-- SKILLS & EDUCATION — tags removed, languages + education only -->
+  <!-- SKILLS & EDUCATION — languages + education -->
   <section id="skills">
     <div class="container">
       <div class="section-header reveal">
@@ -2134,7 +2162,7 @@
     </div>
   </section>
 
-  <!-- COSPLAY — 4 cards -->
+  <!-- COSPLAY — 6 cards -->
   <section id="cosplay">
     <div class="container">
       <div class="section-header reveal">
@@ -2249,14 +2277,6 @@
           <div class="lship-desc">Organized and hosted a stray dog adoption and awareness event, connecting local
             shelters with the community. Co-executed additional community programs — handling logistics, outreach, and
             on-site coordination.</div>
-          <div class="leadership-card reveal">
-            <div class="lship-period">High school · KCIS</div>
-            <div class="lship-role">Founder, Taiwan Culture Club</div>
-            <div class="lship-org"><a href="https://vocus.cc/article/65595ed4fd89780001ee0d55" target="_blank"
-                rel="noopener">Featured in KCIS alumni story ↗</a></div>
-            <div class="lship-desc">Started a club introducing classmates to Taiwanese culture through bubble tea
-              workshops and film screenings. Also led a house food-donation drive for a food bank.</div>
-          </div>
         </div>
         <div class="leadership-card reveal reveal-delay-1">
           <div class="lship-period">Oct 2024 - Present</div>
@@ -2280,6 +2300,14 @@
           <div class="lship-org">Fusion Film Festival @ NYU</div>
           <div class="lship-desc">Created and published Instagram content and visuals to amplify festival programming
             and build brand identity across the NYU community.</div>
+        </div>
+        <div class="leadership-card reveal">
+          <div class="lship-period">High school · KCIS</div>
+          <div class="lship-role">Founder, Taiwan Culture Club</div>
+          <div class="lship-org"><a href="https://vocus.cc/article/65595ed4fd89780001ee0d55" target="_blank"
+              rel="noopener">Featured in KCIS alumni story ↗</a></div>
+          <div class="lship-desc">Started a club introducing classmates to Taiwanese culture through bubble tea
+            workshops and film screenings. Also led a house food-donation drive for a food bank.</div>
         </div>
       </div>
     </div>
